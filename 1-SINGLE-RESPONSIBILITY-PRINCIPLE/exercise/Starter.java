@@ -10,28 +10,39 @@ class Invoice {
         this.customerName = customerName;
         this.itemPrices = itemPrices;
     }
-
-    public double calculateTotal() {
+    public String getCustomerName() {
+        return customerName;
+    }
+    public double[] getItemPrices() {
+        return itemPrices;
+    }
+}
+class InvoiceCalculator {
+    public double calculateTotal(Invoice invoice) {
         double total = 0;
-        for (double price : itemPrices) {
+        for (double price : invoice.getItemPrices()) {
             total += price;
         }
         return total;
     }
-
-    public void printInvoice() {
-        System.out.println("Invoice for: " + customerName);
-        for (double price : itemPrices) {
+}
+class InvoicePrinter {
+    public void printInvoice(Invoice invoice) {
+        System.out.println("Invoice for: " + invoice.getCustomerName());
+        for (double price : invoice.getItemPrices()) {
             System.out.println(" - $" + price);
         }
-        System.out.println("Total: $" + calculateTotal());
+        InvoiceCalculator total = new InvoiceCalculator();
+        System.out.println("Total: $" + total.calculateTotal(invoice));
     }
-
-    public void saveToFile(String filename) {
+}
+class InvoiceRepository {
+    public void saveToFile(Invoice invoice, String filename) {
         System.out.println("Saving invoice to " + filename);
     }
-
-    public void emailInvoice(String emailAddress) {
+}
+class InvoiceEmailService{
+    public void emailInvoice(Invoice invoice, String emailAddress) {
         System.out.println("Emailing invoice to " + emailAddress);
     }
 }
@@ -39,8 +50,13 @@ class Invoice {
 public class Starter {
     public static void main(String[] args) {
         Invoice invoice = new Invoice("Jane Doe", new double[] { 19.99, 42.50, 5.00 });
-        invoice.printInvoice();
-        invoice.saveToFile("invoice-001.txt");
-        invoice.emailInvoice("jane@example.com");
+        InvoicePrinter print = new InvoicePrinter();
+        InvoiceRepository repo = new InvoiceRepository();
+        InvoiceEmailService email = new InvoiceEmailService();
+
+        print.printInvoice(invoice);
+        repo.saveToFile(invoice,"invoice-001.txt");
+        email.emailInvoice(invoice,"jane@example.com");
+
     }
 }
